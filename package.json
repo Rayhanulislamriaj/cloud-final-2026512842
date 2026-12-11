@@ -1,0 +1,46 @@
+{
+  "name": "azure-iot-dashboard",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron .",
+    "dist": "electron-builder --mac dmg"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^43.8.7",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.riaj.azureiotdashboard",
+    "productName": "Azure IoT Dashboard",
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.icns"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "node_modules/**/*",
+      "app.py",
+      "templates/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/AzureIoTBackend",
+        "to": "backend"
+      }
+    ]
+  }
+}

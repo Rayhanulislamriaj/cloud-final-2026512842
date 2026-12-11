@@ -1,0 +1,43 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.spec
+
+# Node / Electron
+node_modules/
+node-v*/
+dist/
+build/
+
+# Runtime data
+*.db
+*.sqlite
+*.sqlite3
+logs/
+s15-alert-state.json
+sensor_control.json
+
+# Backups and temporary files
+backups/
+*.backup*
+*.before-*
+*.broken-*
+*.tar.gz
+*.dmg
+.ipynb_checkpoints/
+*.ipynb
+
+# macOS
+.DS_Store
+
+# Old backup and stray files
+*.csv-backup
+*.before_*
+26.3
+templates/*backup*
