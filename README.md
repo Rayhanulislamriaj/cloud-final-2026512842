@@ -1,8 +1,8 @@
+# README
 # Cloud Computing Final Project – SenseCloud
+## Scenario S15: Lecture Room 7-B
 
-## S15: Lecture Room 7-B
-
-### Student Information
+## Student Information
 
 | Field | Details |
 |---|---|
@@ -12,61 +12,98 @@
 | Major | Global IT Engineering |
 | Scenario | S15 |
 | Location | Lecture Room 7-B |
-| Device ID | `s15-2026512842` |
+| Device ID | s15-2026512842 |
 | Sending Interval | 30 seconds |
 | Azure Region | Korea Central |
 
+---
+
 ## 1. Project Overview
 
-SenseCloud is an IoT-based environmental monitoring project for Lecture 
-Room 7-B.
+SenseCloud is an IoT-based environmental monitoring project for Lecture Room 7-B.
 
-The project collects temperature and humidity readings from an IoT device, 
-sends telemetry to Azure IoT Hub, archives raw telemetry in Azure Blob 
-Storage, and processes events through Azure Event Grid and Logic Apps.
+The project collects temperature and humidity readings from an IoT device, sends telemetry to Azure IoT Hub, archives raw telemetry in Azure Blob Storage, and processes events through Azure Event Grid and Logic Apps.
 
-A local Flask and Electron dashboard provides telemetry monitoring, 
-historical records, alert information, and database backup management.
+A local Flask and Electron dashboard provides telemetry monitoring, historical records, alert information, and database backup management.
+
+The project includes two telemetry ingestion methods:
+
+1. A Python telemetry sender using the Azure IoT Device SDK.
+2. An ESP32-S3 and DHT22 Wokwi simulation publishing through MQTT, with a Python bridge forwarding data to Azure IoT Hub.
+
+---
 
 ## 2. Architecture
 
-### Implemented and verified components
+### A. Wokwi MQTT Telemetry Pipeline
 
-```text
-IoT Device / Python Telemetry Sender
-                 |
-                 v
-          Azure IoT Hub
-            /       \
-           /         \
-          v           v
-   Blob Storage    Event Grid
-   (AVRO Archive)      |
-                       v
-                 Logic App
-                       |
-                       v
-                  Email Alert
+ESP32-S3 + DHT22
+↓
+Wokwi-GUEST Wi-Fi
+↓
+HiveMQ MQTT Broker
+↓
+Python MQTT-to-Azure Bridge
+↓
+Azure IoT Hub
+↓
+Azure Blob Storage (AVRO Archive)
+
+### B. Azure Event Processing and Email Alert
+
+Azure IoT Hub
+↓
+Event Grid
+↓
+Logic App
+↓
+Email Alert
+
+### C. Local Dashboard Pipeline
 
 Azure IoT Hub Event Hub-compatible endpoint
-                 |
-                 v
-          Flask Application
-                 |
-          SQLite Database
-                 |
-                 v
-          Electron Dashboard
-```
+↓
+Flask Application
+↓
+SQLite Database
+↓
+Electron Dashboard
 
-**Note:** The Wokwi firmware, Azure Functions, Cosmos DB and Azure SignalR 
-integration are not yet verified as completed components.
+### D. Additional Telemetry Sender
+
+Python Telemetry Sender
+↓
+Azure IoT Device SDK
+↓
+Azure IoT Hub
+
+### Implementation Status
+
+| Component | Status |
+|---|---|
+| ESP32-S3 and DHT22 Wokwi simulation | Implemented and tested |
+| HiveMQ MQTT connection | Successfully tested |
+| Python MQTT-to-Azure bridge | Implemented and tested |
+| Azure IoT Hub telemetry ingestion | Verified |
+| Azure Blob Storage AVRO archive | Verified |
+| Event Grid subscription | Configured |
+| Logic App email workflow | Tested |
+| Local Flask dashboard | Implemented |
+| Electron dashboard | Implemented |
+| SQLite database | Implemented |
+| Silent-device email alert | Verified |
+| Azure Functions | Pending |
+| Cosmos DB | Pending |
+| Azure SignalR | Pending |
+
+Note: Azure Functions, Cosmos DB, and Azure SignalR are not claimed as completed components.
+
+---
 
 ## 3. Azure Resource Inventory
 
-Resource Group: `rayhan-iothub-2026`
-
-Region: Korea Central
+**Resource Group:** `rayhan-iothub-2026`
+**Region:** Korea Central
 
 | Resource | Name | Purpose |
 |---|---|---|
@@ -81,24 +118,32 @@ Region: Korea Central
 
 Additional API connections include Azure Blob Storage and Gmail.
 
-Resource tags and pricing tiers should be verified in Azure Portal before 
-final submission.
+Resource tags, pricing tiers, and remaining Azure credit should be checked in Azure Portal before final submission.
+
+---
 
 ## 4. Telemetry Configuration
 
 | Property | Value |
 |---|---|
 | Device ID | `s15-2026512842` |
-| Scenario | `S15` |
-| Temperature | Celsius |
-| Humidity | Percentage |
+| Scenario | S15 |
+| Temperature Unit | Celsius |
+| Humidity Unit | Percentage |
 | Sending Interval | 30 seconds |
-| Telemetry Protocol | Azure IoT Device SDK |
+| MQTT Broker | `broker.hivemq.com` |
+| MQTT Topic | `s15/2026512842/telemetry` |
+| Azure IoT Protocol | Azure IoT Device SDK |
 
-The Python sender uses `IoTHubDeviceClient` to connect to Azure IoT Hub.
+The Wokwi ESP32-S3 publishes JSON telemetry through MQTT.
 
-The Flask application uses `EventHubConsumerClient` to receive telemetry 
-from the IoT Hub-compatible endpoint.
+The Python bridge subscribes to the MQTT topic, validates incoming sensor readings, calculates the discomfort index, and forwards telemetry to Azure IoT Hub using the Azure IoT Device SDK.
+
+A separate Python telemetry sender also uses `IoTHubDeviceClient` to connect to Azure IoT Hub.
+
+The Flask application uses `EventHubConsumerClient` to receive telemetry from the IoT Hub-compatible endpoint.
+
+---
 
 ## 5. Derived Metric
 
@@ -122,14 +167,17 @@ The calculated value is rounded to two decimal places.
 | 75 to below 80 | STUFFY |
 | 80 or above | UNBEARABLE |
 
-### Test Results
+### Verified Test Results
 
 | Temperature | Humidity | Discomfort Index | Status |
 |---:|---:|---:|---|
 | 24°C | 55% | 70.94 | MILD |
 | 30°C | 75% | 82.15 | UNBEARABLE |
+| 30.1°C | 76% | 82.46 | UNBEARABLE |
 
-These test vectors were verified against the Python calculation.
+The test vectors were verified against the Python calculation. The 30.1°C and 76% test was also forwarded through the MQTT bridge to Azure IoT Hub.
+
+---
 
 ## 6. Dashboard Features
 
@@ -148,61 +196,80 @@ The local Flask and Electron application includes:
 - Backup audit information
 - Local email notifications
 
+---
+
 ## 7. Alert Configuration
 
-### Local Flask Alert
+### A. Local Flask Alert
 
-The current local alert condition is:
+The local Flask alert condition is:
 
 - Temperature greater than 28°C
 - Humidity greater than 70%
 
-The application sends an email when the alert condition changes from false 
-to true.
+The application sends an email when the combined alert condition changes from false to true.
 
-### Azure Logic App Alert
+### B. Azure Logic App Alert
 
-The current Event Grid Logic App condition is:
+The documented Event Grid Logic App condition is:
 
 - Temperature greater than or equal to 30°C
 - Humidity greater than 70%
 
-The Logic App has been tested with normal and high-temperature telemetry. 
-Its email action was reported as successful in Run History.
+The Logic App has been tested with normal and high-temperature telemetry. Its email action was reported as successful in Run History.
 
-**Pending verification:** Confirm the exact recipient and subject format 
-against the S15 assignment card. The local Flask threshold and Azure Logic 
-App threshold currently differ.
+A high-condition test produced:
 
-### Silent Device Alert
+- Temperature: 30.1°C
+- Humidity: 76%
+- Discomfort Index: 82.46
+- Status: UNBEARABLE
 
-A silent-device notification has been received and verified. The observed 
-monitoring window was 10 minutes.
+An email alert was received.
+
+The exact deployed condition, recipient, and subject format should be checked against the S15 assignment requirements before final submission.
+
+### C. Silent Device Alert
+
+A silent-device notification was received and verified.
+
+The observed monitoring window was 10 minutes.
+
+---
 
 ## 8. Problems and Solutions
 
 ### Problem 1: SSL Certificate Verification
 
-The Python telemetry sender initially encountered an SSL certificate 
-verification error.
+The Python telemetry sender initially encountered an SSL certificate verification error.
 
-**Solution:** Configured the Python certifi certificate bundle using 
-`SSL_CERT_FILE` and `REQUESTS_CA_BUNDLE`.
+**Solution:** Configured the Python certifi certificate bundle using `SSL_CERT_FILE` and `REQUESTS_CA_BUNDLE`.
 
 ### Problem 2: GitHub HTTPS Push Failure
 
 GitHub push initially failed with HTTP 400 errors.
 
-**Solution:** Created an SSH key, added the public key to GitHub, and 
-changed the Git remote to SSH. The project was then successfully pushed.
+**Solution:** Created an SSH key, added the public key to GitHub, and changed the Git remote to SSH. The project was successfully pushed.
 
 ### Problem 3: Missing Telemetry Archive
 
 Raw telemetry archival required a separate IoT Hub routing endpoint.
 
-**Solution:** Created the `s15-telemetry-archive` Blob container, 
-configured the storage endpoint and enabled the telemetry route. An AVRO 
-archive file was observed in the container after sending telemetry.
+**Solution:** Created the `s15-telemetry-archive` Blob container, configured the storage endpoint, and enabled the telemetry route. An AVRO archive file was observed in the container after sending telemetry.
+
+### Problem 4: MQTT Broker Connection Failure
+
+The Wokwi MQTT connection initially failed with the first broker configuration.
+
+**Solution:** Changed the MQTT broker to `broker.hivemq.com` and verified that the ESP32-S3 connected and published telemetry successfully.
+
+### Problem 5: MQTT-to-Azure Integration
+
+The Wokwi device published telemetry to HiveMQ, but Azure IoT Hub required a separate integration step.
+
+**Solution:** Implemented `wokwi_azure_bridge.py` to subscribe to MQTT messages and forward validated telemetry to Azure IoT Hub.
+
+---
 
 ## 9. Repository Structure
 
@@ -210,13 +277,17 @@ archive file was observed in the container after sending telemetry.
 cloud-final-2026512842/
 │
 ├── firmware/
+│   ├── .gitignore
+│   ├── azure-root-ca.pem
+│   ├── diagram.json
+│   ├── libraries.txt
+│   ├── secrets.h.example
+│   └── sketch/
+│       └── sketch.ino
 │
 ├── functions/
-│
 ├── dashboard/
-│
 ├── logicapp/
-│
 ├── docs/
 │   └── evidence/
 │
@@ -225,6 +296,7 @@ cloud-final-2026512842/
 │
 ├── app.py
 ├── send_telemetry.py
+├── wokwi_azure_bridge.py
 ├── daily_backup.py
 ├── setup_database.py
 ├── main.js
@@ -236,29 +308,67 @@ cloud-final-2026512842/
 └── README.md
 ```
 
-The root-level Flask and Electron files are the current application 
-source. The dedicated assignment folders are being prepared for the 
-remaining deliverables.
+The firmware folder contains the ESP32-S3 source code, Wokwi circuit configuration, library list, public root CA certificate, and safe secrets template.
 
-## 10. Remaining Requirements
+Actual credentials are kept outside the public repository.
 
-The following items must be completed or verified before final submission:
+---
 
-- [ ] Add Wokwi ESP32-S3 and DHT22 firmware source.
-- [ ] Add Wokwi project link and circuit diagram.
-- [ ] Verify the IoT Hub device identity and connection.
-- [ ] Export the Event Grid Logic App workflow definition.
+## 10. Completed Requirements
+
+The following tasks have been completed and verified:
+
+- [x] ESP32-S3 and DHT22 Wokwi simulation
+- [x] Wokwi circuit configuration
+- [x] MQTT broker connection
+- [x] MQTT telemetry publishing
+- [x] Python MQTT-to-Azure bridge
+- [x] Azure IoT Hub telemetry ingestion
+- [x] Azure Blob Storage AVRO archival
+- [x] Event Grid subscription configuration
+- [x] Logic App email workflow test
+- [x] High-temperature and high-humidity email alert test
+- [x] Silent-device email alert test
+- [x] Discomfort index calculation
+- [x] Local Flask dashboard
+- [x] Electron dashboard
+- [x] SQLite database and backup features
+- [x] GitHub repository setup
+- [x] Firmware and bridge source uploaded to GitHub
+- [x] GitHub working tree clean and synchronized
+
+### Wokwi Project
+
+https://wokwi.com/projects/483131415572653057
+
+### GitHub Repository
+
+https://github.com/Rayhanulislamriaj/cloud-final-2026512842
+
+Latest firmware and bridge commit:
+
+`6ab37df`
+
+---
+
+## 11. Remaining Requirements
+
+The following items still need implementation or verification:
+
 - [ ] Implement and verify Azure Functions processing.
 - [ ] Implement and verify Cosmos DB storage.
-- [ ] Verify the HTTP API and SignalR live update requirements.
-- [ ] Confirm the exact S15 alert condition and email subject.
+- [ ] Verify the HTTP API and Azure SignalR live-update requirements.
+- [ ] Confirm the exact S15 alert condition and email subject against the assignment card.
 - [ ] Complete one approved extension from the assignment.
 - [ ] Collect all required screenshots in `docs/evidence/`.
-- [ ] Add the demo video link.
+- [ ] Add the final demonstration video link.
 - [ ] Verify Azure resource tags and remaining credit.
-- [ ] Review the repository for exposed secrets.
+- [ ] Export and review the final Logic App workflow definition.
+- [ ] Complete the final repository and assignment compliance review.
 
-## 11. Evidence
+---
+
+## 12. Evidence
 
 Screenshots and supporting files will be stored in:
 
@@ -266,27 +376,44 @@ Screenshots and supporting files will be stored in:
 
 Evidence should include:
 
-1. Wokwi serial monitor
-2. IoT Hub telemetry metrics
-3. Blob Storage archive
-4. Cosmos DB document
-5. Azure Function execution
-6. Dashboard live readings
-7. Logic App alert email
-8. Silent-device alert email
-9. Extension demonstration
-10. Azure cost and remaining credit
+- Wokwi circuit and Serial Monitor
+- MQTT connection and publish output
+- Python bridge showing Azure IoT Hub connection
+- Azure IoT Hub telemetry evidence
+- Blob Storage AVRO archive
+- Event Grid subscription status
+- Logic App workflow and successful Run History
+- Received high-condition email alert
+- Silent-device alert email
+- Dashboard live readings
+- Dashboard historical records
+- Database backup and restore
+- Azure Functions execution (after implementation)
+- Cosmos DB document (after implementation)
+- Extension demonstration
+- Azure cost and remaining credit
 
-Sensitive information such as connection strings, keys and tokens must be 
-hidden.
+Sensitive information such as connection strings, keys, passwords, and tokens must be hidden.
 
-## 12. GitHub Repository
+---
 
-Repository:
+## 13. Security
 
-https://github.com/Rayhanulislamriaj/cloud-final-2026512842
+- Actual device credentials are excluded from the public repository.
+- `secrets.h` is ignored by Git.
+- `secrets.h.example` contains placeholders only.
+- Azure connection strings are loaded from local environment configuration.
+- Public repository files must not contain private keys, tokens, or passwords.
 
-This README documents the current implementation and the remaining 
-assignment work. Items marked as pending should not be considered 
-completed until supporting evidence is available.
+---
+
+## 14. Conclusion
+
+The S15 SenseCloud project has successfully demonstrated IoT sensor data collection, MQTT communication, Python-based telemetry forwarding, Azure IoT Hub ingestion, Blob Storage archival, and email alert delivery.
+
+The local Flask and Electron dashboard provides monitoring, historical data, and database management features.
+
+Azure Functions, Cosmos DB, SignalR, and the remaining assignment-specific requirements are listed separately as pending work and are not claimed as completed.
+
+The repository documents the current implementation and provides the source files needed to review the completed components.
 
