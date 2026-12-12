@@ -347,7 +347,7 @@ https://github.com/Rayhanulislamriaj/cloud-final-2026512842
 
 Latest firmware and bridge commit:
 
-`6ab37df`
+`61db758`
 
 ---
 
