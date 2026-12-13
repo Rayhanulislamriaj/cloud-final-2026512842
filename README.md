@@ -417,3 +417,69 @@ Azure Functions, Cosmos DB, SignalR, and the remaining assignment-specific requi
 
 The repository documents the current implementation and provides the source files needed to review the completed components.
 
+
+---
+
+## 15. Final Project Status — 14 December 2026
+
+### Verified Project Components
+
+The following components have been implemented and tested according to the project records and available evidence:
+
+- ESP32-S3 and DHT22 Wokwi simulation
+- HiveMQ MQTT communication
+- Python MQTT-to-Azure bridge
+- Azure IoT Hub telemetry ingestion
+- Azure Blob Storage AVRO archival
+- Event Grid subscription
+- Logic Apps email notifications
+- High-temperature and high-humidity alerts
+- Silent-device email alerts
+- Discomfort Index calculation
+- Flask monitoring dashboard
+- Electron desktop dashboard
+- SQLite historical data storage
+- Database backup, restore and audit features
+- GitHub source code synchronization
+
+### Remaining Requirements
+
+The following requirements are NOT claimed as completed:
+
+- Azure Functions processing and execution evidence
+- Azure Cosmos DB storage and document verification
+- Azure SignalR live-update integration
+- Assignment-specific HTTP API compliance verification
+- Approved assignment extension
+- Remaining evidence screenshots
+- Final demonstration video link
+- Azure resource tags and remaining credit verification
+- Final Logic App workflow export and review
+- Original assignment card compliance review
+
+### Repository Verification
+
+- Repository: cloud-final-2026512842
+- Main branch: main
+- Latest repository commit verified: eaa4179
+- Latest commit message: Update S15 Logic Apps evidence
+- Git working tree: Clean at the last local inspection
+- Local and remote branches: Synchronized at the last inspection
+
+The previously documented firmware and bridge commit 61db758 is retained as historical component information.
+
+### Development Environment Note
+
+Azure CLI verification was not completed during the final local inspection.
+
+The command `az --version` reported that Python 3.14 was not found.
+
+No Azure resources were modified during this troubleshooting session.
+
+### Final Project Statement
+
+SenseCloud Scenario S15 demonstrates IoT telemetry collection, MQTT communication, cloud ingestion, telemetry archival, email alerting, and local dashboard monitoring.
+
+Azure Functions, Cosmos DB, SignalR, and other outstanding assignment requirements remain pending implementation or verification.
+
+This README documents the actual project status and does not claim unfinished components as completed.
