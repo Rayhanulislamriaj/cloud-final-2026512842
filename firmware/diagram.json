@@ -22,9 +22,24 @@
     }
   ],
   "connections": [
-    ["esp:3V3", "dht1:VCC", "red", []],
-    ["esp:GND.1", "dht1:GND", "black", []],
-    ["esp:4", "dht1:SDA", "green", []]
+    [
+      "esp:3V3",
+      "dht1:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "dht1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:4",
+      "dht1:SDA",
+      "green",
+      []
+    ]
   ],
   "dependencies": {}
 }
