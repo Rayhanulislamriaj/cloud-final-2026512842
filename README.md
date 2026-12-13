@@ -360,13 +360,13 @@ The following items still need implementation or verification:
 - [ ] Verify the HTTP API and Azure SignalR live-update requirements.
 - [ ] Confirm the exact S15 alert condition and email subject against the assignment card.
 - [ ] Complete one approved extension from the assignment.
-- [ ] Collect all required screenshots in `docs/evidence/`.
+- [ ] Collect and verify the remaining required screenshots in `docs/evidence/`.
 - [ ] Add the final demonstration video link.
 - [ ] Verify Azure resource tags and remaining credit.
 - [ ] Export and review the final Logic App workflow definition.
 - [ ] Complete the final repository and assignment compliance review.
 
----
+The current repository contains 13 evidence screenshots. Additional evidence is still required for the remaining assignment requirements.
 
 ## 12. Evidence
 
