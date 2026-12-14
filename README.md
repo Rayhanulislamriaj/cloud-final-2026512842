@@ -358,18 +358,7 @@ The assignment brief states that the last commit before the deadline is the one 
 
 The following assignment requirements were not completed or not verified in the available project record:
 
-- [ ] Azure `processTelemetry` Function processing and execution evidence.
 - [ ] Azure Cosmos DB storage and document verification.
-- [ ] HTTP-triggered Azure Function API and CORS verification.
-- [ ] Azure SignalR live-update integration.
-- [ ] Assignment-specific dashboard widget verification.
-- [ ] Exact S15 Azure alert condition and email subject verification.
-- [ ] One approved extension option implemented, documented, and demonstrated.
-- [ ] Remaining required screenshots, including Function, Cosmos DB, extension, and Cost Management evidence.
-- [ ] Azure resource tags verified for every project resource.
-- [ ] Azure resource tiers/plans and remaining credit verified.
-- [ ] Final Logic App workflow definition exported and reviewed.
-- [ ] Original scenario card compliance checked.
 
 The repository record lists 13 evidence screenshots, but the presence of those files does not establish that every required rubric item is complete.
 
