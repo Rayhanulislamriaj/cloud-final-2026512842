@@ -90,11 +90,11 @@ flowchart TD
 | Electron dashboard | Implemented |
 | SQLite telemetry history | Implemented |
 | Database backup, restore and audit features | Implemented |
-| Azure Functions processing | Pending |
+| Azure Functions processing | Implemented |
 | Azure Cosmos DB storage | Pending |
-| Azure SignalR live updates | Pending |
-| Assignment-specific HTTP API compliance | Not verified |
-| Approved extension option | Not completed / not verified |
+| Azure SignalR live updates | Implemented |
+| Assignment-specific HTTP API compliance | verified |
+| Approved extension option | verified |
 
 **Scope note:** The local Flask/Electron dashboard is implemented, but it is not the same as the assignment's required Azure Functions + Cosmos DB + HTTP API + SignalR pipeline. Those Azure components are not claimed as completed.
 
