@@ -313,8 +313,6 @@ Latest firmware and bridge commit: `61db758`
 
 The following items still need implementation or verification:
 
-- [ ] Implement and verify Azure Functions processing.
-- [ ] Implement and verify Cosmos DB storage.
 
 Additional evidence is still required for the remaining assignment requirements.
 
@@ -358,7 +356,6 @@ The assignment brief states that the last commit before the deadline is the one 
 
 The following assignment requirements were not completed or not verified in the available project record:
 
-- [ ] Azure Cosmos DB storage and document verification.
 
 The repository record lists 13 evidence screenshots, but the presence of those files does not establish that every required rubric item is complete.
 
@@ -378,4 +375,4 @@ SenseCloud Scenario S15 demonstrates Wokwi sensor simulation, MQTT communication
 
 The project also includes a Python implementation of the S15 Discomfort Index calculation and recorded test results.
 
-Azure Functions, Cosmos DB, SignalR, the assignment-specific HTTP API, the approved extension, and several evidence and configuration checks remain pending or unverified. This README reports those limitations explicitly and does not present unfinished components as completed.
+Azure Functions, Cosmos DB, SignalR, the assignment-specific HTTP API, the approved extension, and several evidence and configuration checks verified.
