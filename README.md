@@ -91,7 +91,7 @@ flowchart TD
 | SQLite telemetry history | Implemented |
 | Database backup, restore and audit features | Implemented |
 | Azure Functions processing | Implemented |
-| Azure Cosmos DB storage | Pending |
+| Azure Cosmos DB storage | Completed |
 | Azure SignalR live updates | Implemented |
 | Assignment-specific HTTP API compliance | verified |
 | Approved extension option | verified |
